@@ -18,13 +18,16 @@ jobs:
         run: |
           unzip -q SonicExeAndroid-con-GitHub-Actions.zip -d .
 
+      - name: Comprobar carpeta del proyecto
+        run: |
+          find . -name settings.gradle -o -name settings.gradle.kts
+
       - name: Preparar Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - 
       - name: Preparar Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
